@@ -1,12 +1,12 @@
 import time
 import numpy as np
 
-# ── Данные: 200 000 строк по 5 чисел ───────────────────────
+# Данные: 200 000 строк по 5 чисел
 rng = np.random.default_rng(42)
 m = rng.normal(size=(200_000, 5))
 
 
-# ── Способ 1: циклы ────────────────────────────────────────
+# Способ 1: циклы
 def loop_version(mat):
     n, k = mat.shape
     rows = mat.tolist()
@@ -35,7 +35,7 @@ def loop_version(mat):
     return row_sums, col_max, col_arg
 
 
-# ── Способ 2: NumPy ────────────────────────────────────────
+# Способ 2: NumPy
 def numpy_version(mat):
     row_sums = mat.sum(axis=1)
     col_arg = mat.argmax(axis=0)
@@ -43,7 +43,7 @@ def numpy_version(mat):
     return row_sums, col_max, col_arg
 
 
-# ── Замер: 3 раза, берём лучший ────────────────────────────
+# Замер: 3 раза, берём лучший
 def measure(fn, x, repeat=3):
     best = float("inf")
     result = None
