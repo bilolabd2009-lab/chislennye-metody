@@ -79,6 +79,18 @@ def jacobi(A, b, eps=1e-8, max_iter=10_000, x0=None, check=True):
     return x, max_iter, "не сошёлся за max_iter", residuals, steps
 
 
+def print_jacobi_log(residuals, steps, head=8, tail=4):
+    """Журнал итераций: невязка и шаг (первые head и последние tail строк)."""
+    n = len(residuals)
+    idx = list(range(n)) if n <= head + tail else list(range(head)) + [None] + list(range(n - tail, n))
+    print(f"  {'k':>6} | {'невязка ||b-Ax||':>17} | {'шаг ||x_k+1 - x_k||':>19}")
+    for i in idx:
+        if i is None:
+            print(f"  {'...':>6} | {'...':>17} | {'...':>19}")
+        else:
+            print(f"  {i + 1:>6} | {residuals[i]:>17.4e} | {steps[i]:>19.4e}")
+
+
 def header(text):
     print("\n" + "=" * 80)
     print(text)
@@ -118,6 +130,7 @@ def task1():
         u, it, status, res, steps = jacobi(A, b, eps=eps, max_iter=100_000, check=False)
         err = np.max(np.abs(u - u_exact))
         print(f"Якоби: {it} итераций, статус: {status}")
+        print_jacobi_log(res, steps)
         print(f"max|u_i - u_точн(x_i)| = {err:.3e}")
         table.append((n, it, err, rho))
 
@@ -165,7 +178,8 @@ def task2():
     print(f"rho(B_J) = {spectral_radius_jacobi(A):.4f}")
 
     print("\n2) Эксперимент 1: как есть, x0 = 0, eps = 1e-10, max_iter = 500")
-    x1, it1, st1, res1, _ = jacobi(A, b, eps=1e-10, max_iter=500)
+    x1, it1, st1, res1, stp1 = jacobi(A, b, eps=1e-10, max_iter=500)
+    print_jacobi_log(res1, stp1, head=6, tail=3)
     print(f"  статус: {st1}, итераций: {it1}, последняя невязка: {res1[-1]:.3e}")
 
     print("\n3) Эксперимент 2: меняем строки 1<->2 и 3<->4 (вместе с b)")
@@ -176,7 +190,8 @@ def task2():
     strict2, _, _ = diag_dominance(A2)
     rho2 = spectral_radius_jacobi(A2)
     print(f"rho(B_J) = {rho2:.4f}")
-    x2, it2, st2, res2, _ = jacobi(A2, b2, eps=1e-10, max_iter=500)
+    x2, it2, st2, res2, stp2 = jacobi(A2, b2, eps=1e-10, max_iter=500)
+    print_jacobi_log(res2, stp2, head=6, tail=3)
     print(f"  статус: {st2}, итераций: {it2}, последняя невязка: {res2[-1]:.3e}")
 
     # Поиск перестановки строк с наименьшим rho(B_J) (для объяснения)
@@ -194,7 +209,8 @@ def task2():
     print(A3, "\nb =", b3)
     diag_dominance(A3)
     print(f"rho(B_J) = {rho_best:.4f}")
-    x3, it3, st3, res3, _ = jacobi(A3, b3, eps=1e-10, max_iter=500)
+    x3, it3, st3, res3, stp3 = jacobi(A3, b3, eps=1e-10, max_iter=500)
+    print_jacobi_log(res3, stp3, head=8, tail=4)
     print(f"  статус: {st3}, итераций: {it3}, max|x - x*| = {np.max(np.abs(x3 - x_true)):.2e}")
 
     print("\n4) Эксперимент 3: разные x0")

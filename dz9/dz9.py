@@ -89,6 +89,12 @@ def print_newton_log(log):
         print(f"{k:>3} | {x:>20.15f} | {fx:>12.4e} | {dfx:>12.4e} | {st:>12.4e}")
 
 
+def print_bisection_log(log):
+    print(f"{'k':>3} | {'a':>16} | {'b':>16} | {'c':>16} | {'f(c)':>12} | {'b-a':>10}")
+    for k, a, b, c, fc in log:
+        print(f"{k:>3} | {a:>16.12f} | {b:>16.12f} | {c:>16.12f} | {fc:>12.4e} | {b - a:>10.3e}")
+
+
 def print_secant_log(log):
     print(f"{'k':>3} | {'x_(k-1)':>20} | {'x_k':>20} | {'f(x_k)':>12} | {'шаг':>12}")
     for k, xp, x, fx, st in log:
@@ -127,7 +133,7 @@ def task1():
     a, b, eps = 2.0, 3.0, 1e-10
     print(f"f(2) = {f(a)}, f(3) = {f(b)} -> смена знака, корень на [2, 3]")
 
-    rb, nb, _ = bisection(f, a, b, eps)
+    rb, nb, logb = bisection(f, a, b, eps)
     rn, nn, sn, logn = newton(f, df, a, eps)
     rs, ns, ss, logs = secant(f, a, b, eps)
     plot_function(f, -1, 3, "f(x) = x³ − 2x − 5", "task1_plot.png", [rn])
@@ -136,6 +142,8 @@ def task1():
     print_newton_log(logn)
     print("\nЖурнал секущих (x0 = 2, x1 = 3):")
     print_secant_log(logs)
+    print("\nЖурнал бисекции на [2, 3]:")
+    print_bisection_log(logb)
 
     print(f"\n{'Метод':<10} | {'Корень':>18} | Итераций")
     for name, r, n in [("Бисекция", rb, nb), ("Секущие", rs, ns), ("Ньютон", rn, nn)]:
@@ -171,7 +179,11 @@ def task2():
     print("\nСекущие, x0 = -2, x1 = -1:")
     print_secant_log(logs)
 
-    rb, nb, _ = bisection(f, -2.0, -1.0, eps)
+    rb, nb, logb = bisection(f, -2.0, -1.0, eps)
+    print("\nБисекция на [-2, -1] (первые 5 и последние 3 шага из", nb, "):")
+    print_bisection_log(logb[:5])
+    print("  ...")
+    print_bisection_log(logb[-3:])
     plot_function(f, -3, 3, "f(x) = x³ − 2x + 2", "task2_plot.png", [r2])
 
     print(f"\n{'Метод':<9} | {'Старт':<9} | {'Корень':>18} | Итераций")
