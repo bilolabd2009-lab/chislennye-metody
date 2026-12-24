@@ -43,6 +43,7 @@ for a, b, c, lab in [(a1, b1, "r", "МНК"), (a2, b2, "g", "ВМНК")]:
     ax[1].scatter(x, y - (a * x + b), c=c, alpha=.6, label=lab)
 ax[1].axhline(0, c="k")
 for t, a_ in zip(["Модели", "Остатки"], ax): a_.set_title(t); a_.legend(); a_.grid(alpha=.3)
+ax[0].set(xlabel="x", ylabel="y"); ax[1].set(xlabel="x", ylabel="остаток y − ŷ")
 plt.tight_layout(); plt.savefig("task1_plot.png")
 
 # Вывод 1: на seed=3 обычный МНК случайно ближе к истине (3.957; −0.838), чем взвешенный (3.930; −0.580),
