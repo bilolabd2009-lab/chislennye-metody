@@ -70,6 +70,7 @@ for d, p in P.items(): ax[0].plot(xs, np.polyval(p, xs), label=f"ст. {d}")
 for d in (1, 3, 5): ax[1].scatter(x, y - np.polyval(P[d], x), alpha=.6, label=f"ст. {d}")
 ax[1].axhline(0, c="k")
 for t, a_ in zip(["Полиномы", "Остатки"], ax): a_.set_title(t); a_.legend(); a_.grid(alpha=.3)
+ax[0].set(xlabel="x", ylabel="y"); ax[1].set(xlabel="x", ylabel="остаток y − ŷ")
 plt.tight_layout(); plt.savefig("task2_plot.png")
 
 # Вывод 2: адекватна степень 3 — коэффициенты ≈ (1, −2, 1, 5), RMSE ≈ 2 ≈ σ шума, остатки без структуры.
